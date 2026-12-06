@@ -1,6 +1,6 @@
 ---
 name: pr-merge-cleanup
-description: "作業ブランチを GitHub PR 経由で main にマージし、ローカル同期・ブランチ削除まで一括実行するワークフロースキル。USE WHEN: ユーザが「PRを出して」「マージして」「ブランチをまとめて」「mainに入れて」「PRクリーンアップ」など、作業ブランチの変更をリモートに反映したい意図を示したとき。push → PR作成 → squashマージ → ローカル同期 → ブランチ削除の全ステップを自動化する。"
+description: "作業ブランチを GitHub PR 経由で main にマージし、ローカル同期・ブランチ削除まで一括実行するワークフロースキル。USE WHEN: ユーザが「PRを出して」「マージして」「ブランチをまとめて」「mainに入れて」「PRクリーンアップ」など、作業ブランチの変更をリモートに反映したい意図を示したとき。push → PR作成 → マージコミットでマージ → ローカル同期 → ブランチ削除の全ステップを自動化する。"
 ---
 
 # PR Merge Cleanup
@@ -63,9 +63,9 @@ git remote get-url origin
 
 ### 5. PR マージ
 
-`mcp_github_merge_pull_request` で squash マージを実行する。
+`mcp_github_merge_pull_request` でマージコミットを作成する。
 
-- マージ方法: `squash` (全コミットを 1 つに集約)
+- マージ方法: `merge` (各コミットを保持)
 - マージ失敗時はコンフリクトや CI 失敗をユーザに報告する
 
 ### 6. ローカル同期
