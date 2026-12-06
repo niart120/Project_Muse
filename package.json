@@ -18,7 +18,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "packageManager": "pnpm@10.29.3",
+  "packageManager": "pnpm@11.29.0",
   "dependencies": {
     "lil-gui": "^0.21.0",
     "three": "^0.183.2"
